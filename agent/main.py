@@ -20,7 +20,7 @@ import os
 from dotenv import load_dotenv
 from livekit import agents
 from livekit.agents import Agent, AgentSession, JobContext, RunContext
-from livekit.plugins import deepgram, cartesia, google  # swap google->openai/anthropic if desired
+from livekit.plugins import deepgram, cartesia, silero, google  # swap google->openai/anthropic if desired
 
 from prompts import build_system_prompt, match_cached_answer
 
@@ -53,38 +53,15 @@ async def entrypoint(ctx: JobContext):
         stt=deepgram.STT(model="nova-3"),
         llm=google.LLM(model="gemini-3.6-flash"),  # or openai.LLM(model="gpt-4o-mini") / anthropic.LLM(...)
         tts=cartesia.TTS(),
-        # vad=silero.VAD.load(),
+        vad=silero.VAD.load(),
     )
 
     agent = DigitalTwinAgent()
-
-    # Whenever the agent finishes generating a response, push a short
-    # citation line to the frontend over the room's data channel so the
-    # CitationPanel component can display it.
-    @session.on("conversation_item_added")
-    def _on_item(event):
-        item = event.item
-        # conversation_item_added fires for more than plain chat messages
-        # (e.g. AgentHandoff items), which don't have .role/.text_content.
-        # Skip anything that isn't a normal assistant text message.
-        if getattr(item, "role", None) != "assistant":
-            return
-        if getattr(item, "text_content", None):
-            # crude citation extraction: last "(Source: ...)" segment, if present
-            text = item.text_content
-            if "(Source:" in text:
-                citation = text.split("(Source:")[-1].rstrip(")")
-                citation = f"Source:{citation}"
-                ctx.room.local_participant.publish_data(
-                    citation.encode("utf-8"), topic="citation"
-                )
-
     await session.start(agent=agent, room=ctx.room)
 
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8081))
-    # agents.cli.run_app(agents.WorkerOptions(entrypoint_fnc=entrypoint, port=port))
     agents.cli.run_app(agents.WorkerOptions(
         entrypoint_fnc=entrypoint,
         port=port,
