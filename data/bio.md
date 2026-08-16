@@ -2,35 +2,54 @@
 
 ## Summary
 
-I'm a software engineer with 5 years of experience building web applications and backend systems. I enjoy solving complex problems, improving user experiences, and working with modern development tools.
+Prachi Purohit is a software engineer with a background in Electronics and Communication Engineering (ECE) and prior experience in IoT/embedded systems. She currently works on AI and agentic software systems in a research-and-development capacity, and is expanding into web and mobile development, primarily using React Native. She also has exposure to Web3 development (Solidity, Rust).
 
 ## Experience
 
-### Acme Technologies — Software Engineer (2023–Present)
+### Candor & Innovation — Zero Maintenance Engineer (Current)
 
-* Built and launched a customer dashboard that increased user engagement by 25%.
-* Developed scalable backend services supporting over 100,000 monthly users.
-* Used Python, TypeScript, React, PostgreSQL, and AWS.
+* Working under Radhakrishnan Selvaraj as part of the Zero Maintenance Engineer (ZME) program at Proof / Candor & Innovation.
+* Role is research-and-development focused within software, centered on AI and agentic systems.
 
-### Bright Labs — Junior Software Engineer (2021–2023)
+### MIP Lab — Embedded Systems Research Assistant (2024 – 2025)
 
-* Developed new features for a SaaS platform used by more than 10,000 customers.
-* Improved application performance by 30% through database and API optimizations.
+* Conducted R&D across IoT, including PCB design, prototyping, soldering, and hardware/firmware testing.
+* Worked with ESP32 and nRF52 boards; wrote firmware and implemented BLE and WiFi communication protocols.
+* Researched satellite communication.
+
+### Research Internship — Research Intern (2021 – 2021)
+
+* Wrote a research paper and co-wrote an article on the Indian education system under Prof. Garge (IIT Bombay).
+* Presented the work at IIT Bombay; the article was translated into Marathi and published in a local magazine.
 
 ## Projects
 
-### Personal Finance Tracker
+### CUFE — Customer Feedback Management Platform
 
-Built a web application that helps users track expenses, create budgets, and visualize spending habits. Used React, Python, PostgreSQL, and Docker, with a focus on creating a simple and responsive user experience.
+Backend application built with the MERN stack (Node.js, Express, MongoDB, Mongoose) for collecting, managing, and analyzing customer feedback. Features JWT-based authentication with role-based access control, customer and feedback management with status workflows, comment threads, and dashboard analytics.
+Repo: https://github.com/prachirajpurohit/cufe | Live: https://cufe.up.railway.app/
 
-### TaskFlow
+### WATT-GO (Expo/React Native)
 
-Created a lightweight task-management application with team collaboration features, reminders, and project tracking. Built the application using TypeScript, Node.js, and PostgreSQL.
+"Where'd All The Time Go" — a mobile time-tracking app built with Expo.
+Repo: https://github.com/prachirajpurohit/WATT-GO
 
 ## Skills
 
-Python, TypeScript, JavaScript, React, Node.js, PostgreSQL, SQL, Docker, AWS, Git, REST APIs
+**Mobile & Web:** React Native (CLI and Expo), JavaScript, TypeScript, React, Node.js, Next.js, REST APIs
+**Backend/Data:** Express.js, MongoDB, Mongoose, JWT authentication
+**IoT/Embedded:** ESP32, nRF52, BLE, WiFi communication protocols, PCB design and prototyping
+**Web3:** Solidity (Uniswap v4 hooks, via Atrium Academy's Uniswap Hook Incubator), Rust (via Rektoff)
+**Tools:** Git, GitHub
 
 ## Education
 
-B.S. in Computer Science, University of California, Berkeley, 2021
+B.E./B.Tech in Electronics and Communication Engineering (ECE), University of Mumbai
+
+## Links
+
+* Portfolio: https://prachirajpurohit.github.io/
+* Blog (Hashnode): https://prachipurohit.hashnode.dev/
+* GitHub: https://github.com/prachirajpurohit
+* LinkedIn: https://www.linkedin.com/in/prachipurohit
+* Email: purohitprachi@proton.me

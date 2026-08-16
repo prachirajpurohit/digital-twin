@@ -58,17 +58,71 @@ SOURCE TEXT:
 
 COMMON_QUESTIONS = {
     # keywords (all must appear, case-insensitive) -> canned answer
+    ("currently",) : (
+        "Right now I'm working under Radhakrishnan Selvaraj as part of the "
+        "Zero Maintenance Engineer program at Candor & Innovation. It's an "
+        "R&D role focused on AI and agentic systems — building and operating "
+        "the software and tooling around AI agents"
+        "(Source: about-me.md, Experience section)"
+    ),
     ("experience",): (
-        "I'm a developer with experience in ... "
+        "I'm a developer with experience in Mobile dev, Web dev, Iot/Embedded Systems, Web3, Defi and I also wrote a research paper on Indian Education System Around British Era under Prof. Shripad Garge, IIT Bombay as part of my internship"
         "(Source: resume.md, Experience section)"
-    ),       # filled in at runtime from source text if desired
-    ("project", "work"): (
-         "I've worked on projects including ... "
+    ),
+     ("switch",): (
+        "I started out in Electronics and Communication Engineering and "
+        "spent time doing embedded systems and IoT research — PCB design, "
+        "firmware, BLE and WiFi on ESP32 and nRF52 boards. I've since moved "
+        "into software, and I'm now focused on web and mobile development, "
+        "mainly React Native, alongside AI and agentic systems work. "
+        "(Source: about-me.md, Summary and Experience sections)"
+    ),  
+    ("project",): (
+        "I've built a customer feedback management backend called CUFE with "
+        "the MERN stack, plus a handful of React Native apps — a movie "
+        "finder, a password generator, and a time-tracking app called "
+        "Where'd All The Time Go? or WATT-GO." 
+        "I'm currently working on a GitHub repo rating app too. "
+        "(Source: about-me.md, Projects section)"
+    ),
+    ("work",): (
+        "I've worked on projects including Mobile dev, Web dev, Iot/Embedded Systems, Web3, Defi and I also wrote a research paper on Indian Education System Around British Era under Prof. Shripad Garge, IIT Bombay as part of my internship"
         "(Source: resume.md, Projects section)"
     ),
     ("skill",): (
-        "My core skills include ... "
-        "(Source: resume.md, Skills section)"
+        "My core skills are React Native, JavaScript, TypeScript, Node.js, "
+        "and REST APIs, plus an IoT background — ESP32, nRF52, BLE, and WiFi "
+        "protocols. I've also done some Web3 work, writing Solidity for "
+        "Uniswap v4 hooks and picking up Rust. "
+        "(Source: about-me.md, Skills section)"
+    ),
+    ("tech stack",): (
+        "My core skills are React Native, JavaScript, TypeScript, Node.js, "
+        "and REST APIs, plus an IoT background — ESP32, nRF52, BLE, and WiFi "
+        "protocols. I've also done some Web3 work, writing Solidity for "
+        "Uniswap v4 hooks and picking up Rust. "
+        "(Source: about-me.md, Skills section)"
+    ),
+    ("yourself",): (
+        "I'm a software engineer with a background in Electronics and "
+        "Communication Engineering, and I started out in IoT and embedded "
+        "systems. Right now I work on AI and agentic software systems in an "
+        "R&D role, and I'm also expanding into web and mobile development, "
+        "mostly with React Native. "
+        "(Source: about-me.md, Summary section)"
+    ),
+    ("about you",): (
+        "I'm a software engineer with a background in Electronics and "
+        "Communication Engineering, and I started out in IoT and embedded "
+        "systems. Right now I work on AI and agentic software systems in an "
+        "R&D role, and I'm also expanding into web and mobile development, "
+        "mostly with React Native. "
+        "(Source: about-me.md, Summary section)"
+    ),
+    ("contact",): (
+        "You can find my work on GitHub, check out my portfolio site, or "
+        "reach me directly by email — purohitprachi@proton.me "
+        "(Source: about-me.md, Links section)"
     ),
 }
 
