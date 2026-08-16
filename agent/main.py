@@ -20,7 +20,7 @@ import os
 from dotenv import load_dotenv
 from livekit import agents
 from livekit.agents import Agent, AgentSession, JobContext, RunContext
-from livekit.plugins import deepgram, cartesia, silero, google  # swap google->openai/anthropic if desired
+from livekit.plugins import deepgram, cartesia, google  # swap google->openai/anthropic if desired
 
 from prompts import build_system_prompt, match_cached_answer
 
@@ -53,7 +53,7 @@ async def entrypoint(ctx: JobContext):
         stt=deepgram.STT(model="nova-3"),
         llm=google.LLM(model="gemini-3.6-flash"),  # or openai.LLM(model="gpt-4o-mini") / anthropic.LLM(...)
         tts=cartesia.TTS(),
-        vad=silero.VAD.load(),
+        # vad=silero.VAD.load(),
     )
 
     agent = DigitalTwinAgent()
@@ -88,6 +88,7 @@ if __name__ == "__main__":
     agents.cli.run_app(agents.WorkerOptions(
         entrypoint_fnc=entrypoint,
         port=port,
+        job_executor_type=agents.JobExecutorType.THREAD,
         num_idle_processes=0,
         initialize_process_timeout=90,
     ))
