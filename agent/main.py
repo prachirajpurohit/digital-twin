@@ -84,4 +84,10 @@ async def entrypoint(ctx: JobContext):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8081))
-    agents.cli.run_app(agents.WorkerOptions(entrypoint_fnc=entrypoint, port=port))
+    # agents.cli.run_app(agents.WorkerOptions(entrypoint_fnc=entrypoint, port=port))
+    agents.cli.run_app(agents.WorkerOptions(
+        entrypoint_fnc=entrypoint,
+        port=port,
+        num_idle_processes=0,
+        initialize_process_timeout=90,
+    ))
