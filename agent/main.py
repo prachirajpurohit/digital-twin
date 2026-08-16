@@ -45,6 +45,17 @@ class DigitalTwinAgent(Agent):
             raise agents.StopResponse()
         # No cache match -> let the normal pipeline continue to the LLM.
 
+    async def llm_node(self, chat_ctx, tools, model_settings=None):
+        """Wraps the default LLM call so a failure (rate limit, quota
+        exhausted, provider outage, etc.) speaks a friendly fallback instead
+        of just going silent — so it's obvious to the person talking to the
+        bot that it's temporarily unavailable, not broken."""
+        try:
+            async for chunk in super().llm_node(chat_ctx, tools, model_settings):
+                yield chunk
+        except Exception as e:
+            logger.warning("LLM call failed (%s) — using fallback message", e)
+            yield "I'm resting for a moment — my thinking service is temporarily unavailable. Please try again in a bit."
 
 async def entrypoint(ctx: JobContext):
     await ctx.connect()

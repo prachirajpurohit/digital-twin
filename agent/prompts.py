@@ -58,9 +58,18 @@ SOURCE TEXT:
 
 COMMON_QUESTIONS = {
     # keywords (all must appear, case-insensitive) -> canned answer
-    ("experience",): None,       # filled in at runtime from source text if desired
-    ("project", "work"): None,
-    ("skill",): None,
+    ("experience",): (
+        "I'm a developer with experience in ... "
+        "(Source: resume.md, Experience section)"
+    ),       # filled in at runtime from source text if desired
+    ("project", "work"): (
+         "I've worked on projects including ... "
+        "(Source: resume.md, Projects section)"
+    ),
+    ("skill",): (
+        "My core skills include ... "
+        "(Source: resume.md, Skills section)"
+    ),
 }
 
 
