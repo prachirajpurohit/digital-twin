@@ -3,11 +3,13 @@ import {
   useLocalParticipant,
   useConnectionState,
   useRoomContext,
+  useVoiceAssistant,
 } from "@livekit/components-react";
 import { ConnectionState, RoomEvent } from "livekit-client";
 
 export default function VoiceCall() {
   const { localParticipant } = useLocalParticipant();
+  const { state: agentState } = useVoiceAssistant();
   const connectionState = useConnectionState();
   const room = useRoomContext();
   const [captions, setCaptions] = useState([]); // [{id, speaker, text}]
@@ -42,6 +44,11 @@ export default function VoiceCall() {
           ? "🎙️ Listening — go ahead and ask a question"
           : "Connecting…"}
       </div>
+
+      <div style={styles.subStatus}>
+        {agentState === "thinking" && "🤔 Thinking…"}
+      </div>
+
       <div style={styles.captions}>
         {captions.length === 0 && (
           <p style={styles.captionsEmpty}>Live captions will show up here.</p>
@@ -95,5 +102,10 @@ const styles = {
     border: "1px solid #ccc",
     background: "#fff",
     cursor: "pointer",
+  },
+  subStatus: {
+    fontSize: "0.85rem",
+    color: "#888",
+    minHeight: "1.2rem",
   },
 };
